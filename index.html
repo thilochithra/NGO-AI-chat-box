@@ -1,0 +1,24 @@
+<meta charset="UTF-8">
+<h2>NGO Chat Box</h2>
+<div id="chat">Vanakkam! how can i help you?</div>
+<input id="msg" placeholder="Type  here..." />
+<button id="send">Send</button>
+
+<script>
+    document.getElementById('send').onclick =async function(){
+        const msg = document.getElementById("msg").value;
+        const res = await fetch("/chat",{
+            method:"post",
+            headers:{"content-type":"application/json"},
+            body:JSON.stringify({message:msg})
+        });
+        const data= await res.json();
+        document.getElementById("chat").textContent += "\nyou:"+ msg+"\nbot:"+data.reply;
+    };
+</script>
+<style>
+    body{font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;max-width: 500px;margin: 20px auto;padding: 0 12px;}
+    #chat{margin-bottom: 12px;line-height: 1.5;overflow-wrap: break-word;white-space: pre-wrap;}
+    #msg{width:75%;padding: 10px;font-size: medium;}
+    #send{padding: 10px 16px;font-size: 16px;}
+</style>
